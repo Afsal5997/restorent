@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Butterfly+Kids&family=Libertinus+Mono&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Quicksand:wght@300..700&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" /> -->
+
+</head>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.3rem 10%;
+        position: fixed;
+        width: 100%;
+
+        top: 0;
+        left: 0;
+        background-color: rgb(159, 150, 105);
+
+        z-index: 1;
+
+    }
+
+    .logo {
+        font-size: 2rem;
+        text-decoration: none;
+        color: rgb(40, 40, 40);
+        font-weight: 700;
+    }
+
+    .navbar a {
+        font-size: 1rem;
+        color: rgb(40, 40, 40);
+        text-decoration: none;
+        text-align: center;
+        font-weight: 600;
+        margin-left: 70px;
+
+    }
+
+    /* ------ Home ------- */
+
+    .container {
+        padding-top: 100px;
+    }
+
+    #heading {
+        text-align: center;
+        margin: 20px;
+
+    }
+
+
+    .flex-container {
+        display: flex;
+        justify-content: space-evenly;
+        flex-wrap: wrap;
+    }
+
+    .flex-item {
+        width: 300px;
+        height: 200px;
+        border: 1px solid;
+        margin-top: 20px;
+    }
+
+    img {
+        width: 100%;
+    }
+
+
+    /* media queries */
+
+    @media screen and (max-width :1200px) {
+        header {
+
+            padding: 1rem 8%;
+
+        }
+
+    }
+
+    @media screen and (max-width :1100px) {
+        header {
+
+            padding: 1rem 6%;
+
+        }
+    }
+
+    @media screen and (max-width :1070px) {
+        header {
+
+            padding: 0.8rem 4%;
+
+        }
+    }
+
+    #check {
+        display: none;
+
+    }
+
+    .icons {
+        font-size: 20px;
+        text-decoration: none;
+        color: black;
+        font-weight: 700;
+        position: absolute;
+        right: 5%;
+        display: none;
+    }
+
+    @media(max-width:1300px) {
+        .icons {
+            display: flex;
+        }
+
+        #cancel {
+            display: none;
+        }
+
+        #check:checked~.icons #menu {
+            display: none;
+        }
+
+        #check:checked~.icons #cancel {
+            display: block;
+        }
+
+        #check:checked~.navbar {
+            display: block;
+            justify-content: center;
+        }
+
+        .navbar {
+            position: absolute;
+            top: 100%;
+            text-align: center;
+            left: 0;
+            background-color: rgb(198, 183, 109);
+            width: 100%;
+            display: none;
+
+        }
+
+
+        .navbar a {
+            margin-left: 160px;
+            display: block;
+            text-align: center;
+
+
+        }
+    }
+
+    @media screen and (max-width :1200px) {
+        header {
+
+            padding: 1rem 8%;
+
+        }
+
+    }
+
+    @media screen and (max-width :1100px) {
+        header {
+
+            padding: 1rem 6%;
+
+        }
+    }
+
+    @media screen and (max-width :1070px) {
+        header {
+
+            padding: 0.8rem 4%;
+
+        }
+    }
+
+    @media (max-width:778px) {
+        #navbar img {
+            margin-top: -15px;
+        }
+    }
+
+    /* home */
+
+    .home {
+background: linear-gradient(to left, #0000002b, #000000bb), url("./media/a8c785c2-a289-49dd-babe-b08a2951328b.png");
+            width: 100%;
+        height: 100vh;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+
+
+    }
+
+    @media (max-width:778px) {
+        .home {
+            background-position: right;
+        }
+    }
+
+    .heading {
+        color: rgb(255, 255, 255);
+        font-size: 60px;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        margin: 170px 80px;
+        
+    }
+
+
+    .heading span {
+        font-size: 90px;
+        color: rgb(213, 201, 136);
+        ;
+    }
+
+    @media (max-width:775px) {
+        .heading {
+            font-size: 30px;
+            line-height: 60px;
+        }
+
+        .heading span {
+            font-size: 45px;
+        }
+
+    }
+
+    .div1 {
+        position: relative;
+        background-image: url(./media/brown.png);
+        border: 1px solid black;
+        width: 500px;
+        height: auto;
+        margin-top: 50px;
+        color: wheat;
+        padding: 40px;
+    }
+
+    @media (max-width:778px) {
+        .div1 {
+            width: 100%;
+        }
+
+    }
+
+    .div2 {
+        position: relative;
+        background-image: url(./media/brown.png);
+        background-size: cover;
+        border: 1px solid black;
+        width: 500px;
+        height: auto;
+        margin-top: 50px;
+        color: wheat;
+        padding: 40px;
+    }
+
+    @media (max-width:778px) {
+        .div2 {
+            width: 100%;
+        }
+
+        .div2 img {
+            width: 100%;
+        }
+
+    }
+
+    .div3 {
+        position: relative;
+        background-image: url(./media/brown.png);
+        border: 1px solid black;
+        width: 500px;
+        height: auto;
+        margin-top: 50px;
+        color: wheat;
+        padding: 40px;
+    }
+
+    @media (max-width:778px) {
+        .div3 {
+            width: 100%;
+        }
+
+
+    }
+
+    .maindiv {
+        display: flex;
+        justify-content: space-around;
+
+    }
+
+    @media (max-width:600px) {
+        .maindiv {
+            display: block;
+        }
+    }
+
+
+    .menuzz {
+        width: 100%;
+        height: auto;
+        background-image: url(./media/brown.png);
+    }
+
+    .maindiv {
+        background-image: url(./media/brown.png);
+        border: 2px solid black;
+
+    }
+
+    .card-text {
+
+        margin-top: 20px;
+    }
+
+    .maindiv h5 {
+        margin-top: 20px;
+        font-size: 25px;
+    }
+
+
+
+
+
+
+
+    .reservation {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        height: 100vh;
+        background-image: url(./media/brown.png);
+        background-repeat: no-repeat;
+        background-size: cover;
+        color: #fff;
+    }
+
+
+    .reservation .listcontainer {
+        background: transparent;
+        padding: 10px;
+        width: 60%;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+
+    }
+
+    .reservation .listcontainer .list {
+        flex: 0 0 calc(18%);
+        padding: 15px 0;
+        border-radius: 15px;
+        text-align: center;
+        border: 1px solid white;
+        color: white;
+
+    }
+
+    @media (max-width:1200px) {
+        .reservation .listcontainer .list {
+            flex: 0 0 22%;
+        }
+
+    }
+
+    @media (max-width:1000px) {
+        .reservation .listcontainer .list {
+            flex: 0 0 25%;
+        }
+
+    }
+
+    @media (max-width:490px) {
+        .reservation .listcontainer .list {
+            flex: 0 0 46%;
+        }
+
+    }
+
+
+    .outer {
+        display: flex;
+        height: auto;
+        align-items: center;
+        justify-content: center;
+        background-image: linear-gradient(to bottom, rgb(198, 183, 109), rgb(125, 117, 72), rgb(28, 27, 27));
+    }
+
+    .form-container {
+        background-image: linear-gradient(to bottom, rgb(28, 27, 27), rgb(125, 117, 72), rgb(198, 183, 109));
+        padding: 40px;
+        border-radius: 12px;
+        max-width: 500px;
+        width: 100%;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease;
+
+    }
+
+    .form-container:hover {
+        transform: scale(1.01);
+    }
+
+    .form-container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333;
+        font-size: 26px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    input,
+    textarea {
+        width: 80%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 15px;
+        transition: border 0.2s ease;
+    }
+
+    textarea {
+        margin-left: 20px
+    }
+
+    input:focus,
+    textarea:focus {
+        border-color: #6c63ff;
+        outline: none;
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    button {
+        width: 100%;
+        background-color: #6c63ff;
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    button:hover {
+        background-color: #4e47d4;
+    }
+
+    @media (max-width: 600px) {
+        .form-container {
+            padding: 25px 20px;
+        }
+
+        .form-container h2 {
+            font-size: 22px;
+        }
+    }
+
+    .mov {
+        margin-bottom: 120px;
+        text-align: center;
+    }
+
+    .form-main {
+        display: flex;
+        justify-content: space-around;
+        margin-bottom: 100px;
+    }
+
+    .form label {
+        margin-left: 30px;
+        color: #fff;
+    }
+
+    .reservation button {
+        width: 160px;
+        background-color: antiquewhite;
+        color: brown;
+    }
+
+    .outer label {
+        margin-left: 30px;
+    }
+
+    .contactdetails {
+        margin-top: 0px;
+        display: flex;
+        justify-content: center;
+        font-size: 30px;
+
+    }
+
+    .contactdetails div {
+        width: 50px;
+        height: 50px;
+        margin: 0px 30px;
+
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+
+    }
+
+    .contactdetails div i {
+        color: black;
+        text-align: center;
+    }
+
+    .contactdetails div:hover {
+        background-image: linear-gradient(to right, white, rgba(59, 58, 58, 0.834));
+        animation: shake 4s;
+    }
+
+    @keyframes shake {
+        10% {
+            transform: rotate(15deg);
+        }
+
+        20% {
+            transform: rotate(-15deg);
+        }
+
+        30% {
+            transform: rotate(15deg);
+        }
+
+        40% {
+            transform: rotate(-15deg);
+        }
+
+    }
+
+    .form-group label {
+        color: white;
+    }
+
+    .button1 {
+        margin-left: 80px;
+    }
+
+    .header img {
+        margin-top: -10px;
+        margin-left: -100px;
+    }
+
+    .menuzz {
+        text-align: center;
+    }
+
+    .tr {
+        color: rgb(242, 235, 198);
+        font-size: 20px;
+        font-weight: 800;
+        padding-top: 40px;
+    }
+
+    @media (max-width:778px) {
+        #time {
+            visibility: hidden;
+        }
+    }
+        @media (max-width:778px) {
+        .form-main{
+            display: block;
+        }
+    }
+    @media (max-width:779px) {
+        #logos{
+            margin-left: 10px;
+        }
+    }
+</style>
+
+<body>
+
+    <header class="header" id="navbar">
+        <a href=""> <img id="logos" src="./media/Chef-restaurant-logo-by-DEEMKA-STUDIO-4-removebg-preview.png" alt=""></a>
+
+        <input type="checkbox" id="check">
+        <label for="check" class="icons">
+            <!-- menu icon -->
+            <i id="menu" class="fa-solid fa-bars"></i>
+            <!-- cancel icon -->
+            <i id="cancel" class="fa-solid fa-xmark"></i>
+        </label>
+
+        <nav class="navbar">
+            <div class="cen">
+                <a href="#navbar">Home</a>
+                <a href="#menu2">Menu</a>
+                <a href="#reservation">Reservation</a>
+
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="home" id="navbar">
+        .
+        <div>
+            <h1 class="heading">A Premium <br>&Authentic <br> <span>Steakhouse</span></h1>
+            <div class="button1"><a href="./media/menu.png">MENU</a></div>
+        </div>
+
+
+    </div>
+
+
+
+
+
+    
+    <section class="menuzz" id="menu2">
+         <div class="tr">
+                <h1>MENU</h1>
+            </div>
+        <div class="maindiv">
+           
+            <div class="div1">
+
+                <img src="https://www.safefood.net/getmedia/94101697-3c3f-4fe1-8ae8-5b595d3814ba/medium-rare-steak.jpg?width=2000&height=1333&ext=.jpg"
+                    alt="" width="100%" height="370px"><br>
+
+                <h5 class="card-title">MEAT</h5>
+                <p class="card-text">
+                <ul>
+                    <li>Grilled Steake </li><br>
+                    <li>BBQ Ribs</li><br>
+                    <li>Lamb Chops</li><br>
+                    <li>Chicken Wings</li>
+                </ul>
+                </p>
+            </div>
+            <div class="div2">
+
+                <img src="https://b.zmtcdn.com/data/pictures/5/21206855/247eb31f2e5c3b85dfc2d8478037c445_featured_v2.jpg"
+                    alt="" width="100%" height="370px">
+                <h5 class="card-title">MANDHI</h5>
+                <p class="card-text">
+                <ul>
+                    <li>Chicken Mandhi</li><br>
+                    <li>Beef Mandhi</li><br>
+                    <li>Lamb Mandhi</li><br>
+                    <li>Veg Mandhi</li>
+                </ul>
+                </p>
+            </div>
+            <div class="div3">
+
+                <img src="https://kikiluxxa.com/wp-content/uploads/2024/06/2.jpg" alt="" width="100%" height="370px">
+                <h5 class="card-title">DRINKS</h5>
+                <p class="card-text">
+                <ul>
+                    <li>Beer</li><br>
+                    <li>Juice</li><br>
+                    <li>Coffie</li><br>
+                    <li>Soda</li>
+                </ul>
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="reservation" id="reservation">
+        <div class="mov">
+            <h1> MAKE A RESERVATION</h1><br>
+            <p>To help us find the best table for you,select the preferre party size,date and time for your reservation
+            </p>
+        </div>
+            <div class="form-main">
+                <div class="form">
+                    <label for="">Party size</label>
+                    <input type="text">
+                </div>
+                <div class="form">
+                    <label for="">Date</label>
+                    <input type="date">
+                </div>
+                <div  class="form">
+                    <label for="">Time</label>
+                    <input type="time">
+                </div>
+            </div>
+
+        <div class="listcontainer">
+            <div class="list">08:00 AM</div>
+            <div class="list">09:00 AM</div>
+            <div class="list">09:30 AM</div>
+            <div class="list">10:00 AM</div>
+            <div class="list">10:30 AM</div>
+            <div class="list">11:00 AM</div>
+            <div class="list">12:00 PM</div>
+            <div class="list">01:00 PM</div>
+            <div class="list">02:00 PM</div>
+            <div class="list">03:00 PM</div>
+            <div class="list">04:00 PM</div>
+            <div class="list">06:00 PM</div>
+            <div class="list">07:00 PM</div>
+            <div class="list">08:00 PM</div>
+            <div class="list">09:00 PM</div>
+        </div><br>
+        <button>SUBMIT</button>
+
+    </div>
+
+    
+    <div class="outer" id="contact">
+        <div class="form-container">
+            <h2 style="color: #fff;">CONTACT</h2>
+
+            <div class="data">
+                <div class="form-group">
+                    <label for="firstname">First Name</label>
+                    <input type="text" id="firstname" name="firstname" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone" />
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+            </div>
+
+            <button type="submit">Send Message</button><br><br>
+            <div class="contactdetails">
+
+                <div>
+                    <a href=""><i class="fa-brands fa-twitter"></i></a>
+                </div>
+                <div>
+                    <a href=""><i class="fa-brands fa-facebook"></i></a>
+                </div>
+                <div>
+                    <a href="https://www.instagram.com/ig._dot_op?igsh=MWlubXh1d3loeHhsaA=="><i
+                            class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+
+
+
+</body>
+
+</html>
